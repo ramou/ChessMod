@@ -51,8 +51,8 @@ public class Pawn extends Piece {
 				}
 				);
 		
-		//Can they do a double advance from their starting position?
-		if(!hasMoved() && !possible.isEmpty()) b.findTargettablePoint(this, MoveType.MOVE_ONLY, 0, doubleAdvance).forEach(
+		//Can they do a double advance from their starting position? The square in front must be empty too.
+		if(!hasMoved() && !b.findTargettablePoint(this, MoveType.MOVE_ONLY, 0, singleAdvance).isEmpty()) b.findTargettablePoint(this, MoveType.MOVE_ONLY, 0, doubleAdvance).forEach(
 				p -> possible.add(createMove(b, p))
 				);
 
